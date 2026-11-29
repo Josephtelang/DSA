@@ -14,27 +14,32 @@
  * }
  */
 class Solution {
-    public int height(TreeNode root){
-        if(root == null){
-            return 0 ;
+    public class Info{
+        int height;
+        int dia;
+        Info(int height,int dia){
+            this.height = height;
+            this.dia = dia;
         }
+    }
 
-        int lh = height(root.left);
-        int rh = height(root.right);
-        return Math.max(lh , rh )+ 1;
+    public Info diameter(TreeNode root){
+        if(root == null){
+            return new Info(0,0);
+        }
+        
+        Info leftInfo  = diameter(root.left);
+        Info rightInfo = diameter(root.right);
+
+        int dia = Math.max(Math.max(leftInfo.dia,rightInfo.dia),leftInfo.height + rightInfo.height );
+        int height = Math.max(leftInfo.height,rightInfo.height) + 1;
+
+        return new Info(height,dia);
     }
     public int diameterOfBinaryTree(TreeNode root) {
-        if(root == null){
-            return 0;
-        }
+        Info resultInfo = diameter(root);
+        return resultInfo.dia;
 
-        int lDia = diameterOfBinaryTree(root.left);
-        int lh = height(root.left);
-        int rDia = diameterOfBinaryTree(root.right);
-        int rh = height(root.right);
 
-        int selfDia = lh + rh ;
-
-        return Math.max(selfDia,Math.max(lDia,rDia));
     }
 }

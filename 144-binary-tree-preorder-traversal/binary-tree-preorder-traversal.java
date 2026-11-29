@@ -14,20 +14,19 @@
  * }
  */
 class Solution {
-    public static void helperFun(TreeNode root, List<Integer> preorderList){
+    public void preOrder(TreeNode root , List<Integer> list){
         if(root == null){
             return;
         }
 
-        preorderList.add(root.val);
-        helperFun(root.left,preorderList);
-        helperFun(root.right,preorderList);
+        list.add(root.val);
+        preOrder(root.left,list);
+        preOrder(root.right,list);
+
     }
     public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> preorderList = new ArrayList<>();
-
-        helperFun(root,preorderList);
-
-        return preorderList;
+        List<Integer> list = new ArrayList<>();
+        preOrder(root,list);
+        return list;
     }
 }

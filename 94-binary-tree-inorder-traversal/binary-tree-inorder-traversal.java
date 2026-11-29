@@ -14,18 +14,19 @@
  * }
  */
 class Solution {
-    public void helperFun(TreeNode root, List<Integer> inorderList){
+    public void inOrderTrav(TreeNode root, List<Integer> list){
         if(root == null){
-            return;
+            return ;
         }
 
-        helperFun(root.left,inorderList);
-        inorderList.add(root.val);
-        helperFun(root.right,inorderList);
+        inOrderTrav(root.left,list);
+        list.add(root.val);
+        inOrderTrav(root.right,list);
     }
     public List<Integer> inorderTraversal(TreeNode root) {
-        List<Integer> inorderList = new ArrayList<>();
-        helperFun(root,inorderList);
-        return inorderList;
+        List<Integer> list = new ArrayList<>();
+        inOrderTrav(root,list);
+        return list;
+
     }
 }

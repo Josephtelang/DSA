@@ -14,26 +14,26 @@
  * }
  */
 class Solution {
-    public void helperFun(TreeNode root, List<List<Integer>> levelOrderList){
-        if(root == null){
-            return;
-        }
+    public List<List<Integer>> levelOrder(TreeNode root) {
         Queue<TreeNode> q = new LinkedList<>();
         List<Integer> list = new ArrayList<>();
+        List<List<Integer>> result = new ArrayList<>();
+        if(root == null){
+            return result;
+        }
+
         q.add(root);
         q.add(null);
 
         while(!q.isEmpty()){
             TreeNode currNode = q.remove();
             if(currNode == null){
-                levelOrderList.add(list);
+                result.add(list);
                 list = new ArrayList<>();
-                if(q.isEmpty()){
-                    break;
-                }
-                else{
+                if(!q.isEmpty()){
                     q.add(null);
                 }
+                
             }
             else{
                 list.add(currNode.val);
@@ -43,14 +43,9 @@ class Solution {
                 if(currNode.right != null){
                     q.add(currNode.right);
                 }
-
             }
         }
-    }
-    public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> levelOrderList = new ArrayList<>();
-        helperFun(root,levelOrderList);
-        return levelOrderList;
-        
+
+        return result;
     }
 }

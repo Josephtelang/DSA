@@ -14,7 +14,7 @@ class Solution {
 
         @Override
         public int compareTo(Points p2){
-            return this.sqrDis - p2.sqrDis;
+            return Integer.compare(this.sqrDis,p2.sqrDis);
         }
     }
     public int[][] kClosest(int[][] points, int k) {

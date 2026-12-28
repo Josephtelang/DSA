@@ -1,36 +1,18 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int appearance = nums.length/2;
-        int candidate = nums[0];
-        int count =0 ;
-        if(nums.length ==0 || nums == null){
-            return -1;
+        HashMap<Integer,Integer> map = new HashMap<>();
+        for(int i=0 ;i<nums.length ; i++){
+            int key = nums[i];
+            map.put(key,map.getOrDefault(key,0)+1);
         }
-        for (int i =0 ; i<nums.length ; i++){
-            if(nums[i] == candidate){
-                count ++;
-            }
-            else{
-                count --;
-            }
-            if(count == 0){
-                candidate = nums[i];
-                count ++;
-            }
 
-        }
-        
-        int freq=0;
-        for (int num : nums){
-            if (num == candidate){
-                freq++;
+        int result = 0;
+        for(int key : map.keySet()){
+            if(map.get(key) > nums.length/2){
+                result = key;      
             }
         }
 
-        if (freq > appearance){
-            return candidate;
-        }
-        return -1;
-        
+        return result;
     }
 }
